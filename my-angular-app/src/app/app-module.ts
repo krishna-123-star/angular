@@ -7,6 +7,8 @@ import { Welcome } from './welcome/welcome';
 import { UserStyle } from './user-style/user-style';
 import { Counter } from './counter/counter';
 import { ImageGallery } from './image-gallery/image-gallery';
+import { FormsModule } from '@angular/forms';
+import { Login } from './login/login';
 
 @NgModule({
   declarations: [
@@ -14,11 +16,13 @@ import { ImageGallery } from './image-gallery/image-gallery';
     Welcome,
     UserStyle,
     Counter,
-    ImageGallery
+    ImageGallery,
+    Login
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    FormsModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners()
