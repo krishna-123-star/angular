@@ -6,13 +6,15 @@ import { App } from './app';
 import { Welcome } from './welcome/welcome';
 import { UserStyle } from './user-style/user-style';
 import { Counter } from './counter/counter';
+import { ImageGallery } from './image-gallery/image-gallery';
 
 @NgModule({
   declarations: [
     App,
     Welcome,
     UserStyle,
-    Counter
+    Counter,
+    ImageGallery
   ],
   imports: [
     BrowserModule,

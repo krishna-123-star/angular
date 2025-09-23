@@ -1,0 +1,12 @@
+<div class="section">
+        <h3>Image Thumbnails:</h3>
+        <div class="thumbnail-container">
+          <img 
+            *ngFor="let image of images; let i = index"
+            [src]="image.thumbnail"
+            [class]="getImageClass(i)"
+            (click)="selectImage(i)"
+            class="thumbnail"
+          />
+        </div>
+      </div>
