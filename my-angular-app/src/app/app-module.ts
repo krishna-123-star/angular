@@ -5,12 +5,14 @@ import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { Welcome } from './welcome/welcome';
 import { UserStyle } from './user-style/user-style';
+import { Counter } from './counter/counter';
 
 @NgModule({
   declarations: [
     App,
     Welcome,
-    UserStyle
+    UserStyle,
+    Counter
   ],
   imports: [
     BrowserModule,
