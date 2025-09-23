@@ -1,0 +1,33 @@
+.welcome-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.welcome-content {
+  text-align: center;
+  background: white;
+  padding: 3rem;
+  border-radius: 20px;
+}
+
+.welcome-image {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  border-radius: 15px;
+  margin-bottom: 2rem;
+}
+
+.welcome-title {
+  color: #333;
+  font-weight: bold;
+}
+
+.welcome-subtitle {
+  font-size: 1.2rem;
+  color: #666;
+  line-height: 1.6;
+}
+

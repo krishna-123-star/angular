@@ -1,0 +1,17 @@
+.app-container {
+  min-height: 100vh;
+}
+
+.features-section {
+  background: #1a1a1a;
+  padding: 3rem 2rem;
+  min-height: 50vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.user-styled-content {
+  max-width: 600px;
+  width: 100%;
+}

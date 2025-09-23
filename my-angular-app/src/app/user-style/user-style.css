@@ -1,0 +1,19 @@
+.gold-heading {
+  color: #FFD700;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  font-weight: bold;
+}
+
+.gold-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.gold-item {
+  color: #FFD700;
+  font-size: 1.2rem;
+  border-radius: 8px;
+}
