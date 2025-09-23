@@ -7,6 +7,12 @@ import { Component } from '@angular/core';
   styleUrl: './welcome.css'
 })
 export class Welcome {
+  isLoggedIn: boolean = true;
+ username: string = 'Krishna';
 welcomeMessage: string = 'Welcome ';
   subMessage: string = 'Let\'s get started!';
+
+  toggleLoginStatus(): void {
+    this.isLoggedIn = !this.isLoggedIn;
+  }
 }

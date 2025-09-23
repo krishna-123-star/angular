@@ -5,7 +5,18 @@
       alt="Welcome Image" 
       class="welcome-image"
     />
+    <div class="user-greeting">
+      <h2 class="greeting-text">
+        Hello, {{ isLoggedIn ? username : 'Guest' }}!
+      </h2>
+      <p class="login-status">
+        Status: {{ isLoggedIn ? 'Logged In' : 'Not Logged In' }}
+      </p>
+    </div>
     <h1 class="welcome-title">{{ welcomeMessage }}</h1>
     <p class="welcome-subtitle">{{ subMessage }}</p>
   </div>
-</div>
+      <button class="toggle-button" (click)="toggleLoginStatus()">
+        {{ isLoggedIn ? 'Logout' : 'Login' }}
+      </button>
+    </div>
