@@ -13,4 +13,10 @@ products = [
     { id: 3, name: 'Headphones', price: 3000 },
     { id: 4, name: 'Keyboard', price: 1200 }
   ];
+
+  getCategory(price: number): string {
+    if (price < 5000) return 'affordable';
+    if (price > 50000) return 'expensive';
+    return 'medium';
+  }
 }
