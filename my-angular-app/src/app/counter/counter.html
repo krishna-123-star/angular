@@ -2,11 +2,11 @@
   <div class="counter-card">
 
     <input type="number" [(ngModel)]="count" />
-      <button class="counter-btn decrement-btn" (click)="decrement()">
+      <button *ngIf="count > 0" class="counter-btn decrement-btn" (click)="decrement()">
         - Decrease
       </button>
       
-      <button class="counter-btn increment-btn" (click)="increment()">
+      <button *ngIf="count < 10" class="counter-btn increment-btn" (click)="increment()">
         + Increase
       </button>
     
