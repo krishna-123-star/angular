@@ -19,4 +19,14 @@ products = [
     if (price > 50000) return 'expensive';
     return 'medium';
   }
+
+  getStyle(price: number) {
+    if (price < 5000) {
+      return { color: 'green', fontWeight: 'bold' };  
+    } else if (price > 50000) {
+      return { color: 'red', fontWeight: 'bold' };   
+    } else {
+      return { color: 'orange', fontWeight: 'bold' }; 
+    }
+  }
 }

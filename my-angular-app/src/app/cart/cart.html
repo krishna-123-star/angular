@@ -2,9 +2,9 @@
       {{ i + 1 }}. <b>{{ product.name }}</b> - ₹{{ product.price }}
 
       <span [ngSwitch]="getCategory(product.price)">
-        <span *ngSwitchCase="'affordable'" > (Affordable)</span>
-        <span *ngSwitchCase="'medium'"> (Medium Budget)</span>
-        <span *ngSwitchCase="'expensive'" > (Expensive)</span>
+        <span *ngSwitchCase="'affordable'" [ngStyle]="getStyle(product.price)" > (Affordable)</span>
+        <span *ngSwitchCase="'medium'" [ngStyle]="getStyle(product.price)"> (Medium Budget)</span>
+        <span *ngSwitchCase="'expensive'" [ngStyle]="getStyle(product.price)"> (Expensive)</span>
         <span *ngSwitchDefault> (Unknown)</span>
       </span>
     </li>
