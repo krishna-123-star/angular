@@ -1,0 +1,5 @@
+<ul *ngIf="employeeList && employeeList.length;">
+  <li *ngFor="let emp of employeeList">
+    {{ emp.id }}. {{ emp.name }} — {{ emp.department }}
+  </li>
+</ul>
