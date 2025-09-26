@@ -1,0 +1,5 @@
+<p>library works!</p>
+<h2>Library</h2>
+<app-book-selector (bookSelected)="onBookSelected($event)"></app-book-selector>
+
+<p *ngIf="chosenBook">You selected: {{ chosenBook }}</p>

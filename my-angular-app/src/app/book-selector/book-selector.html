@@ -1,0 +1,5 @@
+<p>book-selector works!</p>
+<select [(ngModel)]="selectedBook" (change)="onSelectBook()">
+  <option value="" disabled selected>Select a book</option>
+  <option *ngFor="let book of books" [value]="book">{{ book }}</option>
+</select>
