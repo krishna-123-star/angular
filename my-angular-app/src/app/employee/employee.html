@@ -1,4 +1,4 @@
-<div>
+<!-- <div>
   <input #searchInput #allInputs type="text" placeholder="Enter employee name">
   <button (click)="searchEmployee()">Search</button>
 </div>
@@ -8,4 +8,15 @@
   <p>Name: {{ selectedEmployee.name }}</p>
   <p>Department: {{ selectedEmployee.department }}</p>
 </div>
+ -->
 
+ <div>
+  <input type="text" [(ngModel)]="searchText" placeholder="Search employee by name">
+  <button (click)="searchEmployees()">Search</button>
+</div>
+
+<ul>
+  <li #empRef *ngFor="let emp of employees">
+    { {emp.id}{ emp.name }} ({{ emp.department }})
+  </li>
+</ul>

@@ -15,12 +15,28 @@ employees: Employees[] = [
     { id: 4, name: 'Krishna', department: 'Marketing' }
   ];
 
-  selectedEmployee: any = null;
-  @ViewChild('searchInput') searchInput!: ElementRef;
-  @ViewChildren('allInputs') allInputs!: QueryList<ElementRef>;
+  searchText: string = '';
+    @ViewChildren('empRef') empElements!: QueryList<ElementRef>;
+ searchEmployees() {
+    const query = this.searchText.toLowerCase();
 
-  searchEmployee() {
-    const value = this.searchInput.nativeElement.value.trim();
-    this.selectedEmployee = this.employees.find(emp => emp.name.toLowerCase() === value.toLowerCase());
+    this.empElements.forEach((element, index) => {
+      const empName = this.employees[index].name.toLowerCase();
+
+      if (empName.includes(query) && query !== '') {
+        element.nativeElement.style.backgroundColor = 'yellow'; 
+      } else {
+        element.nativeElement.style.backgroundColor = ''; 
+      }
+    });
   }
+
+  // selectedEmployee: any = null;
+  // @ViewChild('searchInput') searchInput!: ElementRef;
+  // @ViewChildren('allInputs') allInputs!: QueryList<ElementRef>;
+
+  // searchEmployee() {
+  //   const value = this.searchInput.nativeElement.value.trim();
+  //   this.selectedEmployee = this.employees.find(emp => emp.name.toLowerCase() === value.toLowerCase());
+  // }
 }
