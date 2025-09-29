@@ -1,2 +1,11 @@
-<p>employee works!</p>
-<app-employee-view [employeeList]="employees"></app-employee-view>
+<div>
+  <input #searchInput #allInputs type="text" placeholder="Enter employee name">
+  <button (click)="searchEmployee()">Search</button>
+</div>
+
+<div *ngIf="selectedEmployee;">
+  <p>ID: {{ selectedEmployee.id }}</p>
+  <p>Name: {{ selectedEmployee.name }}</p>
+  <p>Department: {{ selectedEmployee.department }}</p>
+</div>
+

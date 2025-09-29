@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, QueryList, ViewChild, ViewChildren } from '@angular/core';
 import { Employees } from '../models/employee.model';
 
 @Component({
@@ -14,4 +14,13 @@ employees: Employees[] = [
     { id: 3, name: 'Sam', department: 'Finance' },
     { id: 4, name: 'Krishna', department: 'Marketing' }
   ];
+
+  selectedEmployee: any = null;
+  @ViewChild('searchInput') searchInput!: ElementRef;
+  @ViewChildren('allInputs') allInputs!: QueryList<ElementRef>;
+
+  searchEmployee() {
+    const value = this.searchInput.nativeElement.value.trim();
+    this.selectedEmployee = this.employees.find(emp => emp.name.toLowerCase() === value.toLowerCase());
+  }
 }
