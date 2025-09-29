@@ -1,0 +1,15 @@
+<p>profile works!</p>
+
+<ng-container *ngTemplateOutlet="advancedSkills; context: { skillsData: skills }">
+</ng-container>
+
+
+<ng-template #advancedSkills let-skillsData="skillsData">
+  <ul>
+    <li *ngFor="let skill of skillsData">
+      <ng-container *ngIf="skill.level === 'Advanced'">
+        {{ skill.name }} - {{ skill.level }}
+      </ng-container>
+    </li>
+  </ul>
+</ng-template>
