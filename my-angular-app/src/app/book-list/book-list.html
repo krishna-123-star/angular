@@ -1,0 +1,10 @@
+<p>book-list works!</p>
+<div class="status">
+  <strong>{{ message }}</strong>
+</div>
+
+<ul>
+  <li *ngFor="let book of filteredBooks">
+    {{ book.title }} — <em>{{ book.author }}</em>
+  </li>
+</ul>

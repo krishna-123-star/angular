@@ -1,0 +1,11 @@
+<p>book-search works!</p>
+<div class="search-container">
+  <input
+    type="text"
+    placeholder="Search books by title or author"
+    [(ngModel)]="query"
+    (input)="onSearchChange()"
+  />
+</div>
+
+<app-book-list [filteredBooks]="filteredBooks"></app-book-list>

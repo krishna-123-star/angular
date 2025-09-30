@@ -1,0 +1,36 @@
+import { Component } from '@angular/core';
+import { Book } from '../models/book.model';
+
+@Component({
+  selector: 'app-book-search',
+  standalone: false,
+  templateUrl: './book-search.html',
+  styleUrl: './book-search.css'
+})
+export class BookSearch {
+query = '';
+  allBooks: Book[] = [
+    { id: 1, title: 'React', author: 'John' },
+    { id: 2, title: ' TypeScript', author: 'Krishna' },
+    { id: 3, title: 'Javascript', author: 'Ram' },
+    { id: 4, title: ' Angular', author: 'Alex' },
+  ];
+  filteredBooks: Book[] = [];
+
+  ngOnInit(): void {
+    // initialize with full list (or empty if you prefer no results initially)
+    this.filteredBooks = [...this.allBooks];
+  }
+
+  onSearchChange(): void {
+    const q = this.query.trim().toLowerCase();
+    if (!q) {
+      this.filteredBooks = [...this.allBooks];
+      return;
+    }
+    this.filteredBooks = this.allBooks.filter(b =>
+      b.title.toLowerCase().includes(q) ||
+      b.author.toLowerCase().includes(q)
+    );
+  }
+}
