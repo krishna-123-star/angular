@@ -1,0 +1,11 @@
+<p>chat works!</p>
+<div #chatContainer >
+  <div *ngFor="let msg of messages" >
+    {{ msg }}
+  </div>
+</div>
+
+<div >
+  <input type="text" [(ngModel)]="newMessage" placeholder="Type your message" />
+  <button (click)="sendMessage()">Send</button>
+</div>
