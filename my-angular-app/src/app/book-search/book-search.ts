@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { Book } from '../models/book.model';
 
 @Component({
@@ -8,7 +8,8 @@ import { Book } from '../models/book.model';
   styleUrl: './book-search.css'
 })
 export class BookSearch {
-query = '';
+  @ViewChild('searchInput') searchInput!: ElementRef;
+
   allBooks: Book[] = [
     { id: 1, title: 'React', author: 'John' },
     { id: 2, title: ' TypeScript', author: 'Krishna' },
@@ -16,10 +17,14 @@ query = '';
     { id: 4, title: ' Angular', author: 'Alex' },
   ];
   filteredBooks: Book[] = [];
-
+  query: string = '';
   ngOnInit(): void {
     // initialize with full list (or empty if you prefer no results initially)
     this.filteredBooks = [...this.allBooks];
+  }
+
+  ngAfterViewInit(): void {
+    this.searchInput.nativeElement.focus();
   }
 
   onSearchChange(): void {
