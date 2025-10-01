@@ -1,4 +1,4 @@
-<p>book-search works!</p>
+<!-- <p>book-search works!</p>
 <div class="search-container">
   <input
     #searchInput
@@ -9,4 +9,10 @@
   />
 </div>
 
-<app-book-list [filteredBooks]="filteredBooks"></app-book-list>
+<app-book-list [filteredBooks]="filteredBooks"></app-book-list> -->
+
+<div *ngFor="let book of allBooks">
+  <div *appInStock="book">
+    {{ book.title }} by {{ book.author }}
+  </div>
+</div>
