@@ -1,5 +1,5 @@
 import { Component, OnDestroy, signal } from '@angular/core';
-import { interval, Observable, Subscription } from 'rxjs';
+import { from, interval, map, Observable, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -7,24 +7,32 @@ import { interval, Observable, Subscription } from 'rxjs';
   standalone: false,
   styleUrl: './app.css'
 })
-export class App implements OnDestroy {
-  ngOnDestroy() {
-    this.stopCounter();
-  }
-  count: number = 0;
-  counterSubscription!: Subscription;
+export class App {
+ doubledValues: number[] = [];
 
-  startCounter() {
-    const counter$: Observable<number> = interval(1000);
+  ngOnInit() {
+    const source = from([1, 2, 3, 4, 5]);
+    source.pipe(
+      map(value => value * 2)
+    ).subscribe(result => this.doubledValues.push(result));
+  }
+  // ngOnDestroy() {
+  //   this.stopCounter();
+  // }
+  // count: number = 0;
+  // counterSubscription!: Subscription;
+
+  // startCounter() {
+  //   const counter$: Observable<number> = interval(1000);
     
-    this.counterSubscription = counter$.subscribe(val => {
-      this.count = val + 1; 
-    });
-  }
+  //   this.counterSubscription = counter$.subscribe(val => {
+  //     this.count = val + 1; 
+  //   });
+  // }
 
-  stopCounter() {
-    if (this.counterSubscription) {
-      this.counterSubscription.unsubscribe();
-    }
-  }
+  // stopCounter() {
+  //   if (this.counterSubscription) {
+  //     this.counterSubscription.unsubscribe();
+  //   }
+  // }
 }
