@@ -1,0 +1,21 @@
+<div style="max-width:420px; margin: 16px;">
+  <h3>Find User</h3>
+
+  <input
+    type="text"
+    [(ngModel)]="username"
+    placeholder="Enter username (e.g. krishna)"
+  />
+  <button (click)="fetchUser()">Get User</button>
+
+  <div *ngIf="user" style="margin-top:12px;">
+    <h4>User Details</h4>
+    <p><strong>Username:</strong> {{ user.username }}</p>
+    <p><strong>Name:</strong> {{ user.name }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+  </div>
+
+  <div *ngIf="notFound" style="margin-top:12px;color:darkred;">
+    User not found
+  </div>
+</div>
