@@ -1,5 +1,5 @@
 import { Component, OnDestroy, signal } from '@angular/core';
-import { concat, debounceTime, filter, from, fromEvent, interval, map, merge, Observable, of, Subscription, take, tap } from 'rxjs';
+import { concat, debounceTime, filter, from, fromEvent, interval, map, merge, Observable, of, reduce, Subscription, take, tap } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -8,16 +8,25 @@ import { concat, debounceTime, filter, from, fromEvent, interval, map, merge, Ob
   styleUrl: './app.css'
 })
 export class App {
- doubledValues: number[] = [];
-evenNumbers: number[] = [];
+  totalSum: number = 0;
 
   ngOnInit() {
     const numbers = of(1, 2, 3, 4, 5);
 
     numbers.pipe(
-      filter(num => num % 2 === 0)   // keep only even numbers
-    ).subscribe(result => this.evenNumbers.push(result));
+      reduce((acc, value) => acc + value, 0)   
+    ).subscribe(result => this.totalSum = result);
   }
+//  doubledValues: number[] = [];
+// evenNumbers: number[] = [];
+
+//   ngOnInit() {
+//     const numbers = of(1, 2, 3, 4, 5);
+
+//     numbers.pipe(
+//       filter(num => num % 2 === 0)   // keep only even numbers
+//     ).subscribe(result => this.evenNumbers.push(result));
+//   }
   // latestValue: string = '';
 
   // ngAfterViewInit() {
