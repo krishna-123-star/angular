@@ -1,5 +1,5 @@
 import { Component, OnDestroy, signal } from '@angular/core';
-import { concat, filter, from, interval, map, Observable, of, Subscription, tap } from 'rxjs';
+import { concat, filter, from, interval, map, merge, Observable, of, Subscription, take, tap } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -11,10 +11,10 @@ export class App {
  doubledValues: number[] = [];
 
   ngOnInit() {
-    const source1 = of(1, 2);
-const source2 = of(3, 4);
-const concatenated = concat(source1, source2);
-concatenated.subscribe(result => console.log(result));
+const source1 = interval(1000).pipe(take(3));
+const source2 = interval(500).pipe(take(6));
+const merged = merge(source1, source2);
+merged.subscribe(result => console.log(result));
 
     // const source = from([1, 2, 3, 4, 5]);
     // source.pipe(
