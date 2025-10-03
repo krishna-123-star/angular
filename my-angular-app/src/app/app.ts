@@ -1,5 +1,5 @@
 import { Component, OnDestroy, signal } from '@angular/core';
-import { from, interval, map, Observable, Subscription } from 'rxjs';
+import { filter, from, interval, map, Observable, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -13,7 +13,7 @@ export class App {
   ngOnInit() {
     const source = from([1, 2, 3, 4, 5]);
     source.pipe(
-      map(value => value * 2)
+      filter(value => value >= 2)
     ).subscribe(result => this.doubledValues.push(result));
   }
   // ngOnDestroy() {
