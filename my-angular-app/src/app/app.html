@@ -1,8 +1,16 @@
 <div class="app-container">
-  <h2>Doubled Values:</h2>
+  <ul>
+  <li *ngFor="let num of evenNumbers">{{ num }}</li>
+</ul>
+  <!-- <h2>Debounced Input Example</h2>
+<input id="input" type="text" placeholder="Type something..." />
+
+<p><strong>Last emitted value (after 300ms):</strong> {{ latestValue }}</p> -->
+
+  <!-- <h2>Doubled Values:</h2>
 <ul>
   <li *ngFor="let val of doubledValues">{{ val }}</li>
-</ul>
+</ul> -->
 
 <!-- <div appBackgroundColor="yellow">krishna</div>
 <div appBackgroundColor="purple">prabha</div>

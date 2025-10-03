@@ -1,5 +1,5 @@
 import { Component, OnDestroy, signal } from '@angular/core';
-import { concat, filter, from, interval, map, merge, Observable, of, Subscription, take, tap } from 'rxjs';
+import { concat, debounceTime, filter, from, fromEvent, interval, map, merge, Observable, of, Subscription, take, tap } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -9,18 +9,30 @@ import { concat, filter, from, interval, map, merge, Observable, of, Subscriptio
 })
 export class App {
  doubledValues: number[] = [];
+evenNumbers: number[] = [];
 
   ngOnInit() {
-const source1 = interval(1000).pipe(take(3));
-const source2 = interval(500).pipe(take(6));
-const merged = merge(source1, source2);
-merged.subscribe(result => console.log(result));
+    const numbers = of(1, 2, 3, 4, 5);
 
-    // const source = from([1, 2, 3, 4, 5]);
-    // source.pipe(
-    //   tap(value => console.log(`Processing: ${value}`))
-    // ).subscribe();
+    numbers.pipe(
+      filter(num => num % 2 === 0)   // keep only even numbers
+    ).subscribe(result => this.evenNumbers.push(result));
   }
+  // latestValue: string = '';
+
+  // ngAfterViewInit() {
+  //   const input = document.getElementById('input') as HTMLInputElement;
+
+  //   const keyup$ = fromEvent(input, 'keyup').pipe(
+  //     map((event: any) => event.target.value),
+  //     debounceTime(300) 
+  //   );
+
+  //   keyup$.subscribe(value => {
+  //     console.log(value);
+  //     this.latestValue = value;
+  //   });
+  // }
   // ngOnDestroy() {
   //   this.stopCounter();
   // }
