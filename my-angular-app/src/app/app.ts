@@ -1,5 +1,5 @@
 import { Component, OnDestroy, signal } from '@angular/core';
-import { filter, from, interval, map, Observable, Subscription } from 'rxjs';
+import { filter, from, interval, map, Observable, Subscription, tap } from 'rxjs';
 
 @Component({
   selector: 'app-root',
@@ -13,8 +13,8 @@ export class App {
   ngOnInit() {
     const source = from([1, 2, 3, 4, 5]);
     source.pipe(
-      filter(value => value >= 2)
-    ).subscribe(result => this.doubledValues.push(result));
+      tap(value => console.log(`Processing: ${value}`))
+    ).subscribe();
   }
   // ngOnDestroy() {
   //   this.stopCounter();
